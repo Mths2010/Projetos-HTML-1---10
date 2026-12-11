@@ -1,0 +1,260 @@
+/* ============ GERAL (vale para a página toda) ============ */
+
+/* Faz padding e borda ficarem DENTRO da largura dos elementos */
+* {
+    box-sizing: border-box;
+}
+
+/* Corpo da página: fonte, cores e largura máxima centralizada */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: white;
+    color: black;
+    max-width: 700px;
+    margin: 0 auto; /* auto nos lados = centraliza */
+    padding: 40px;
+} 
+
+/* Em telas de até 600px (celular), diminui o espaço do body */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+}
+
+/* Rolagem suave ao clicar nos links do menu */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ============ CABEÇALHO E TÍTULOS ============ */
+
+/* Caixa amarela do topo da página */
+header {
+    text-align: center;
+    background-color: lightyellow;
+    color: black;
+    padding: 20px;
+    border-bottom: 2px solid black;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray; /* X, Y, desfoque, cor */
+}
+
+/* Título principal */
+h1 {
+    color:darkgoldenrod;
+    margin-bottom: 8px;
+    font-size: 40px;
+}
+
+/* Títulos das seções, com linha embaixo */
+h2 {
+    color: darkgoldenrod;
+    border-bottom: 2px solid black;
+}
+
+
+/* ============ LISTAS E LINKS ============ */
+
+/* Itens de lista */
+li {
+    color: black;
+    margin-bottom: 8px;
+}
+
+/* Item de lista muda de cor com o mouse em cima */
+li:hover {
+    color: darkgoldenrod;
+}
+
+/* Links normais */
+a {
+    color: black;
+}
+
+/* Link com o mouse em cima (vale para TODOS os links, exceto onde outra regra mais específica sobrescreve) */
+a:hover {
+    color: blue;
+    font-weight: bolder;
+}
+
+
+/* ============ MENU (nav) ============ */
+
+/* Menu grudado no topo ao rolar a página */
+nav {
+    text-align: center;
+    margin: 16px 0;
+    background-color: lightyellow; /* sem fundo, o texto passaria por trás */
+    position: sticky;
+    top: 0; /* cola no topo da tela */
+} 
+
+/* Links dentro do menu */
+nav a {
+    margin: 0 10px; /* espaço nos lados */
+    font-weight: bold;
+    text-decoration: none; /* tira o sublinhado */
+}
+
+nav a:hover {
+    color: darkgoldenrod;
+}
+
+/* Folga ao rolar até uma seção, para o menu não cobrir o título */
+section {
+    scroll-margin-top: 60px;
+}
+
+
+/* ============ CARTÕES AMARELOS (projetos em C) ============ */
+
+/* Caixa de fora: coloca os cartões lado a lado */
+.cartoes {
+    display: flex;
+    gap: 16px; /* espaço entre os cartões */
+    flex-wrap: wrap; /* se não couber, desce para a linha de baixo */
+} 
+
+/* Cada cartão amarelo */
+.cartao {
+    transition: 0.3s; /* mudança suave no hover */
+    border: 2px solid darkgoldenrod;
+    background-color: lightyellow;
+    padding: 12px;
+    width: 200px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray;
+}
+
+/* Cartão com o mouse em cima: só o que muda */
+.cartao:hover {
+    background-color: khaki;
+    box-shadow: 4px 4px 10px gray;
+}
+
+/* Título do cartão e o link dentro dele */
+.cartao h3 {
+    color: darkgoldenrod;
+}
+
+.cartao h3 a {
+    color: darkgoldenrod;
+    text-decoration: none;
+}
+
+.cartao h3 a:hover {
+    color: darkgoldenrod;
+}
+
+
+/* ============ CARTÕES AZUIS (o que gosto de fazer) ============ */
+
+/* Altera a cor do título "O que gosto de fazer" de darkgoldenrod para navy, para combinar com a paleta abaixo*/
+.titulo-azul {
+    color: navy;
+}
+
+/* Mesma ideia dos amarelos, só que azul */
+.cartoes2 {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.cartao2 {
+    transition: 0.3s;
+    border: 2px solid darkgoldenrod;
+    background-color: lightblue;
+    padding: 12px;
+    width: 200px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray;
+}
+
+.cartao2:hover {
+    background-color: lightskyblue;
+    box-shadow: 4px 4px 10px gray;
+}
+
+/* Título do cartão azul e o link dentro dele */
+.cartao2 h3 {
+    color: navy;
+}
+
+.cartao2 h3 a {
+    color: navy;
+    text-decoration: none;
+}
+
+.cartao2 h3 a:hover {
+    color: navy;
+}
+
+
+/* ============ PÁGINAS DOS GOSTOS (<body class="gosto">) ============ */
+/* "Todo X dentro de algo com a classe gosto": deixa a página azul */
+
+.gosto header {
+    background-color: lightblue;
+}
+
+.gosto h1 {
+    color: navy;
+}
+
+.gosto h2 {
+    color: navy;
+    border-bottom: 2px solid darkgoldenrod;
+}
+
+.gosto li:hover {
+    color: navy;
+}
+
+/* ========== PARTE DA FOTO (GOSTOS) ========== */
+
+.foto-gosto-musica {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray;
+    display: block;
+    margin: 0 auto;
+}
+
+.foto-gosto-exatas {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray;
+    display: block;
+    margin: 0 auto;
+}
+
+.foto-gosto-programar {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray;
+    display: block;
+    margin: 0 auto;
+}
+
+.foto-gosto-meteo {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 2px 2px 6px gray;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ============ RODAPÉ ============ */
+
+footer {
+    text-align: center;
+    color: gray;
+    margin-top: 30px;
+}
+
+footer p {
+    padding: 10px;
+}
