@@ -17,6 +17,14 @@ let imagemCursor = document.getElementById("cursorImg");
 let blocoUpgrade1 = document.getElementById("upgrade1");
 let upgrade1Comprado = false; // lembra se já comprou
 
+// Upgrade 2 variaveis
+
+let blocoUpgrade2 = document.getElementById("upgrade2");
+let botaoMelhoria2 = document.getElementById("melhoria2");
+let upgrade2Comprado = false;
+let multiplicadorAvancado = 1; // 1 = normal, 2 = dobrado
+let preco4 = 20000;
+
 botaoClicar.addEventListener("click", function () { // função ao ser clicado
     pontos = pontos + pontosPorClique;
     pontosTexto.textContent = pontos;
@@ -57,11 +65,15 @@ botaoComprar.addEventListener("click", function () { // função do botão compr
 // Geração de pontos a cada 1 segundo ( cada cursor gera 1 ponto (básico) a cada segundo/15 pontos ( avançado ) )
 setInterval(function () {
 
-    pontos = pontos + cursores1 + cursores2 * 15;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
+    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
     pontosTexto.textContent = pontos; // atualiza os pontos
 
     if (pontos >= 1000 && upgrade1Comprado === false) {
         blocoUpgrade1.classList.remove("escondido"); // faz o upgrade aparecer quando tiver 1000 pontos
+    }
+
+    if (upgrade1Comprado === true && upgrade2Comprado === false && pontos >= 10000) { // faz aparecer o upgrade 2 quando ter 10000 pontos
+        blocoUpgrade2.classList.remove("escondido");
     }
 
 }, 1000); // 1000 milésimos = 1 segundo
@@ -112,6 +124,14 @@ botaoComprar3.addEventListener("click", function () {
     }
 });
 
+// COMPRA MELHORIA 2 ( AVANÇADOS DOBRADOS )
 
-
-
+botaoMelhoria2.addEventListener("click", function () {
+    if (pontos >= preco4) {
+        pontos = pontos - preco4;
+        multiplicadorAvancado = 2; 
+        upgrade2Comprado = true;
+        blocoUpgrade2.classList.add("escondido");
+        pontosTexto.textContent = pontos;
+    }
+});
