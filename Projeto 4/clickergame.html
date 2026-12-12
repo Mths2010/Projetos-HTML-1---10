@@ -11,27 +11,44 @@
 
 <body>
     <header>
-        <h1>Meu Clicker!</h1>
+        <h1>My Clicker!</h1>
     </header>
 
     <main>
-        <p>Pontos: <span id="pontos">0</span></p>
-
-        <button id="clicar">Clique aqui!</button>
-
-        <p>Total de cursores: <span id="cursorestotal">0</span></p>
-        <p>Cursores básicos: <span id="cursores1">0</span></p>
-        <p>Cursores avançados: <span id="cursores2">0</span></p>
-
-        <h2>Cursor Básico</h2>
-        <p>Preço do cursor básico: <span id="preco1">100</span></p>
-        <button id="comprar1">Comprar Cursor Básico</button>
-
-        <h2>Cursor Avançado</h2>
-        <p>Preço do cursor avançado: <span id="preco2">1000</span></p>
-        <button id="comprar2">Comprar Cursor Avançado</button>
+        <div class="jogo">
 
 
+            <p>Pontos: <span id="pontos">0</span></p>
+
+            <button id="clicar">Clique aqui!</button>
+
+            <p>Total de cursores: <span id="cursorestotal">0</span></p>
+            <p>Cursores básicos: <span id="cursores1">0</span></p>
+            <p>Cursores avançados: <span id="cursores2">0</span></p>
+            <p>Aprimorações: <span id="aprimoracoes">0</span></p>
+
+            <h2>Cursor Básico</h2>
+            <p>Preço do cursor básico: <span id="preco1">100</span></p>
+            <button id="comprar1">Comprar Cursor Básico</button>
+
+            <h2>Cursor Avançado</h2>
+            <p>Preço do cursor avançado: <span id="preco2">1000</span></p>
+            <button id="comprar2">Comprar Cursor Avançado</button>
+
+        </div>
+
+        <div class="loja-clique escondido" id="upgrade1">
+            <h2>Clique aprimorado</h2>
+            <p>Pontos por clique: <span id="porclique">1</span></p>
+            <p>Preço da melhoria: <span id="preco3">2000</span></p>
+
+            <!-- Botão --> <button id="melhoria1">Aprimorar Clique</button>
+        </div>
+
+        <div class="lado-imagem">
+            <img id="cursorImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmxmmCueL4BLKNDQ2hKFCXV-FXcDgPQM-KyhzB5EEqgw&s=10"
+                alt="Cursor grande" class="cursor-grande"> <!-- Adiciona imagem de cursor-->
+        </div>
     </main>
 
     <script src="clickergame.js"></script>

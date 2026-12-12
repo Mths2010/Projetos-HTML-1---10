@@ -17,11 +17,11 @@ body {
 header {
     display: inline-block;
     text-align: start;
-    background-color: darkgrey;
+    background-color: azure;
     color: black;
     padding: 10px;
     border-bottom: 2px solid black;
-    border-radius: 100px;
+    border-radius: 10px;
 }
 
 button {
@@ -33,3 +33,36 @@ button:hover {
     background-color: azure;
 }
 
+main {
+    display: flex;
+    gap: 40px;
+    align-items: center; /*centraliza na vertical a barra */
+}
+
+.jogo {
+    flex: 1; /* ocupa o espaço que sobrar */
+}
+
+.cursor-grande {
+    width: 250px;
+    max-width: 100%;
+    mix-blend-mode: multiply;
+    transition: transform 0.1s; /* suaviza a volta ( na animação ) */
+}
+
+.lado-imagem {
+    border-left: 2px solid black;
+    padding-left: 40px;
+}
+
+.escondido {
+    display: none; /* mostrará nada, por em quanto */
+}
+
+.loja-clique {
+    flex: 1;
+}
+
+.clicou {
+    transform: scale(0.9) rotate(-8deg); /* encolhe e inclina */
+}
