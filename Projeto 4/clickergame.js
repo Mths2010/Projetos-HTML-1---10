@@ -46,6 +46,7 @@ let botaoComprar2 = document.getElementById("comprar2");
 let cursores = 0; // quantos cursores tem
 let cursores1 = 0; // cursores básicos
 let cursores2 = 0; // cursores avançados
+let cursores3 = 0; // cursores ultra
 let preco1 = 100; // preço do próximo cursor
 
 botaoComprar.addEventListener("click", function () { // função do botão comprar
@@ -65,7 +66,7 @@ botaoComprar.addEventListener("click", function () { // função do botão compr
 // Geração de pontos a cada 1 segundo ( cada cursor gera 1 ponto (básico) a cada segundo/15 pontos ( avançado ) )
 setInterval(function () {
 
-    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
+    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado + cursores3 * 200;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
     pontosTexto.textContent = pontos; // atualiza os pontos
 
     if (pontos >= 1000 && upgrade1Comprado === false) {
@@ -133,5 +134,29 @@ botaoMelhoria2.addEventListener("click", function () {
         upgrade2Comprado = true;
         blocoUpgrade2.classList.add("escondido");
         pontosTexto.textContent = pontos;
+    }
+});
+
+
+// CURSOR ULTRA
+
+
+let preco5 = 10000;
+let precoTexto5 = document.getElementById("preco5");
+let cursores3Texto = document.getElementById("cursores3");
+let botaoComprar5 = document.getElementById("comprar5");
+
+// FUNÇÃO DA COMPRA DO CURSOR ULTRA
+
+botaoComprar5.addEventListener("click", function () {
+    if (pontos >= preco5) {
+        pontos = pontos - preco5;
+        cursores3 = cursores3 + 1;
+        cursores = cursores + 1;
+        preco5 = Math.round(preco5 * 1.25);
+        pontosTexto.textContent = pontos;
+        cursores3Texto.textContent = cursores3;
+        precoTexto5.textContent = preco5;
+        cursoresTotais.textContent = cursores;
     }
 });
