@@ -1,0 +1,36 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: gray;
+    color: black;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+}
+
+header {
+    text-align: center;
+    background-color: darkgrey;
+    color: black;
+    padding: 10px;
+    border-bottom: 1px solid black;
+    border-radius: 90px;
+}
+
+main {
+    text-align: center;
+}
+
+button {
+    border-radius: 85px;
+}
+
+button:hover {
+    background-color: azure;
+    padding: 2px;
+}
