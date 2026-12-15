@@ -25,6 +25,14 @@ let upgrade2Comprado = false;
 let multiplicadorAvancado = 1; // 1 = normal, 2 = dobrado
 let preco4 = 20000;
 
+// Upgrade 3 Cursores Ultra 
+
+let blocoUpgrade3 = document.getElementById("upgrade3");
+let botaoMelhoria3 = document.getElementById("melhoria3");
+let upgrade3Comprado = false;
+let multiplicadorUltra = 1;
+let preco6 = 50000;
+
 botaoClicar.addEventListener("click", function () { // função ao ser clicado
     pontos = pontos + pontosPorClique;
     pontosTexto.textContent = pontos;
@@ -66,7 +74,7 @@ botaoComprar.addEventListener("click", function () { // função do botão compr
 // Geração de pontos a cada 1 segundo ( cada cursor gera 1 ponto (básico) a cada segundo/15 pontos ( avançado ) )
 setInterval(function () {
 
-    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado + cursores3 * 200;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
+    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado + cursores3 * 200 * multiplicadorUltra ;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
     pontosTexto.textContent = pontos; // atualiza os pontos
 
     if (pontos >= 1000 && upgrade1Comprado === false) {
@@ -75,6 +83,10 @@ setInterval(function () {
 
     if (upgrade1Comprado === true && upgrade2Comprado === false && pontos >= 10000) { // faz aparecer o upgrade 2 quando ter 10000 pontos
         blocoUpgrade2.classList.remove("escondido");
+    }
+
+    if (upgrade2Comprado === true && upgrade3Comprado === false && pontos >= 30000) {
+        blocoUpgrade3.classList.remove("escondido");
     }
 
 }, 1000); // 1000 milésimos = 1 segundo
@@ -134,6 +146,8 @@ botaoMelhoria2.addEventListener("click", function () {
         upgrade2Comprado = true;
         blocoUpgrade2.classList.add("escondido");
         pontosTexto.textContent = pontos;
+        aprimoracoes = aprimoracoes + 1;
+        aprimoracoesTexto.textContent = aprimoracoes;
     }
 });
 
@@ -160,3 +174,18 @@ botaoComprar5.addEventListener("click", function () {
         cursoresTotais.textContent = cursores;
     }
 });
+
+// FUNÇÃO DE COMPRAR UPGRADE DO ULTRA
+
+botaoMelhoria3.addEventListener("click", function () {
+    if (pontos >= preco6) {
+        pontos = pontos - preco6;
+        multiplicadorUltra = 2;
+        upgrade3Comprado = true;
+        blocoUpgrade3.classList.add("escondido");
+        pontosTexto.textContent = pontos;
+        aprimoracoes = aprimoracoes + 1;
+        aprimoracoesTexto.textContent = aprimoracoes;
+    }
+});
+
