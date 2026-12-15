@@ -12,6 +12,15 @@ body {
     body {
         padding: 20px;
     }
+
+    main {
+        flex-direction: column;
+    }
+
+    .lado-imagem {
+        border-left: none;
+        padding-left: 0;
+    }
 }
 
 header {
@@ -66,3 +75,16 @@ main {
 .clicou {
     transform: scale(0.9) rotate(-8deg); /* encolhe e inclina */
 }
+
+/* Parte das conquistas */
+#listaConquistas {
+   list-style: none;
+   padding: 0;
+}
+#listaConquistas li{
+    color: goldenrod;
+    margin-bottom: 6px;
+}
+
+
+

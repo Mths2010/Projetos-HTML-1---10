@@ -7,7 +7,9 @@ let precoTexto2 = document.getElementById("preco2");
 
 let pontos = 0; // variavel dos pontos
 
- 
+// Cliques
+let cliques = 0; // quantas vezes o botão foi clicado
+
 // Animação ao clicar
 let imagemCursor = document.getElementById("cursorImg");
 
@@ -43,6 +45,7 @@ let preco7 = 100000;
 botaoClicar.addEventListener("click", function () { // função ao ser clicado
     pontos = pontos + pontosPorClique;
     pontosTexto.textContent = pontos;
+    cliques = cliques + 1; // cada vez que o botão for clicado aumenta + 1 clique
 
     // animação
     imagemCursor.classList.add("clicou"); // adiciona o "tapa" ao clicar
@@ -78,29 +81,7 @@ botaoComprar.addEventListener("click", function () { // função do botão compr
     }
 });
 
-// Geração de pontos a cada 1 segundo ( cada cursor gera 1 ponto (básico) a cada segundo/15 pontos ( avançado ) )
-setInterval(function () {
 
-    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado + cursores3 * 200 * multiplicadorUltra ;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
-    pontosTexto.textContent = pontos; // atualiza os pontos
-
-    if (pontos >= 1000 && upgrade1Comprado === false) {
-        blocoUpgrade1.classList.remove("escondido"); // faz o upgrade aparecer quando tiver 1000 pontos
-    }
-
-    if (upgrade1Comprado === true && upgrade2Comprado === false && pontos >= 10000) { // faz aparecer o upgrade 2 quando ter 10000 pontos
-        blocoUpgrade2.classList.remove("escondido");
-    }
-
-    if (upgrade2Comprado === true && upgrade3Comprado === false && pontos >= 30000) {
-        blocoUpgrade3.classList.remove("escondido");
-    }
-
-    if (upgrade3Comprado === true && upgrade4Comprado === false && pontos >= 50000) {
-        blocoUpgrade4.classList.remove("escondido");
-    }
-
-}, 1000); // 1000 milésimos = 1 segundo
 
 // CURSOR AVANÇADO
 
@@ -153,7 +134,7 @@ botaoComprar3.addEventListener("click", function () {
 botaoMelhoria2.addEventListener("click", function () {
     if (pontos >= preco4) {
         pontos = pontos - preco4;
-        multiplicadorAvancado = 2; 
+        multiplicadorAvancado = 2;
         upgrade2Comprado = true;
         blocoUpgrade2.classList.add("escondido");
         pontosTexto.textContent = pontos;
@@ -214,3 +195,76 @@ botaoMelhoria4.addEventListener("click", function () {
         blocoUpgrade4.classList.add("escondido");
     }
 });
+
+
+// FUNCTION DAS CONQUISTAS
+
+function mostrarConquista(texto) {
+    let item = document.createElement("li"); // cria um <li> novo
+    item.textContent = texto; // coloca o texto nele
+    listaConquistas.appendChild(item); // coloca o <li> dentro da lista
+}
+
+// Conquistas
+
+let listaConquistas = document.getElementById("listaConquistas");
+
+let conquistaf = false; // Primeiro Clique
+let conquista1 = false; // Primeiro Cursor
+let conquista2 = false; // 1000 Pontos
+let conquista3 = false; // Primeiro Cursor Avançado
+
+
+
+
+// Set Interval
+
+// Geração de pontos a cada 1 segundo ( cada cursor gera 1 ponto (básico) a cada segundo/15 pontos ( avançado ) )
+setInterval(function () {
+
+    pontos = pontos + cursores1 + cursores2 * 15 * multiplicadorAvancado + cursores3 * 200 * multiplicadorUltra;// soma os pontos com os pontos + os cursores básicos // Geração de pontos do clicker avançado
+    pontosTexto.textContent = pontos; // atualiza os pontos
+
+    if (pontos >= 1000 && upgrade1Comprado === false) {
+        blocoUpgrade1.classList.remove("escondido"); // faz o upgrade aparecer quando tiver 1000 pontos
+    }
+
+    if (upgrade1Comprado === true && upgrade2Comprado === false && pontos >= 10000) { // faz aparecer o upgrade 2 quando ter 10000 pontos
+        blocoUpgrade2.classList.remove("escondido");
+    }
+
+    if (upgrade2Comprado === true && upgrade3Comprado === false && pontos >= 30000) {
+        blocoUpgrade3.classList.remove("escondido");
+    }
+
+    if (upgrade3Comprado === true && upgrade4Comprado === false && pontos >= 50000) {
+        blocoUpgrade4.classList.remove("escondido");
+    }
+
+    // Parte das conquistas
+
+    // Conquista Inicial - Primeiro Clique
+    if (cliques >= 1 && conquistaf === false) {
+        conquistaf = true;
+        mostrarConquista("Primeiro Clique!");
+    }
+
+    // Primeira Conquista - Primeiro Cursor
+    if (cursores >= 1 && conquista1 === false) {
+        conquista1 = true;
+        mostrarConquista("Primeiro Cursor Comprado");
+    }
+
+    // Segunda Conquista - 1000 Pontos
+    if (pontos >= 1000 && conquista2 === false) {
+        conquista2 = true;
+        mostrarConquista("1000 Pontos atingidos!");
+    }
+
+    // Terceira Conquista - Primeiro Cursor Avançado
+    if (cursores2 >= 1 && conquista3 === false) {
+        conquista3 = true;
+        mostrarConquista("Primeiro Cursor Avançado!");
+    }
+
+}, 1000); // 1000 milésimos = 1 segundo
