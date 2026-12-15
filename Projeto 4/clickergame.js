@@ -33,6 +33,13 @@ let upgrade3Comprado = false;
 let multiplicadorUltra = 1;
 let preco6 = 50000;
 
+// Upgrade 4 Clique 5x
+
+let blocoUpgrade4 = document.getElementById("upgrade4");
+let botaoMelhoria4 = document.getElementById("melhoria4");
+let upgrade4Comprado = false;
+let preco7 = 100000;
+
 botaoClicar.addEventListener("click", function () { // função ao ser clicado
     pontos = pontos + pontosPorClique;
     pontosTexto.textContent = pontos;
@@ -87,6 +94,10 @@ setInterval(function () {
 
     if (upgrade2Comprado === true && upgrade3Comprado === false && pontos >= 30000) {
         blocoUpgrade3.classList.remove("escondido");
+    }
+
+    if (upgrade3Comprado === true && upgrade4Comprado === false && pontos >= 50000) {
+        blocoUpgrade4.classList.remove("escondido");
     }
 
 }, 1000); // 1000 milésimos = 1 segundo
@@ -189,3 +200,17 @@ botaoMelhoria3.addEventListener("click", function () {
     }
 });
 
+// CLIQUE APRIMORADO 5X
+
+botaoMelhoria4.addEventListener("click", function () {
+    if (pontos >= preco7) {
+        pontos = pontos - preco7;
+        pontosPorClique = pontosPorClique * 5;
+        porCliqueTexto.textContent = pontosPorClique;
+        pontosTexto.textContent = pontos;
+        aprimoracoes = aprimoracoes + 1;
+        aprimoracoesTexto.textContent = aprimoracoes;
+        upgrade4Comprado = true;
+        blocoUpgrade4.classList.add("escondido");
+    }
+});
