@@ -38,20 +38,49 @@ async function mostrar() {
     jogar.className = "btn-jogar";
     jogar.textContent = "Jogar";
 
+    const compartilhar = document.createElement("button");
+    compartilhar.type = "button";
+    compartilhar.className = "btn-compartilhar";
+    compartilhar.textContent = "Compartilhar";
+    compartilhar.dataset.id = quiz.id;
+
     const acoes = document.createElement("div");
     acoes.className = "acoes";
-    acoes.append(jogar, apagar);
+    acoes.append(jogar, compartilhar, apagar);
 
     item.append(titulo, info, acoes);
     lista.appendChild(item);
   });
 }
 
-lista.addEventListener("click", async (e) => {
-  const botao = e.target.closest(".btn-apagar");
-  if (!botao) return;
-  if (!confirm("Apagar este quiz?")) return;
+async function compartilharQuiz(botao) {
+  const quiz = await buscarQuiz(botao.dataset.id);
+  if (!quiz) return;
 
+  const link = gerarLinkQuiz(quiz);
+
+  try {
+    await navigator.clipboard.writeText(link);
+  } catch {
+    prompt("Copie o link do quiz:", link); // plano B se a cópia automática falhar
+    return;
+  }
+
+  botao.textContent = "Link copiado!";
+  setTimeout(() => (botao.textContent = "Compartilhar"), 2000);
+}
+
+lista.addEventListener("click", async (e) => {
+  const botaoCompartilhar = e.target.closest(".btn-compartilhar");   // ← novo
+  if (botaoCompartilhar) {                                           // ← novo
+    compartilharQuiz(botaoCompartilhar);                             // ← novo
+    return;                                                          // ← novo
+  }                                                                  // ← novo
+
+  const botao = e.target.closest(".btn-apagar");   // ← daqui pra baixo
+  if (!botao) return;                              //   é o que você
+  if (!confirm("Apagar este quiz?")) return;       //   já tinha,
+                                                   //   igual
   await apagarQuiz(botao.dataset.id);
   mostrar();
 });
