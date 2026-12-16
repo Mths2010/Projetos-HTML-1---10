@@ -1,11 +1,7 @@
-// ===== CAMADA DE DADOS =====
-// Único arquivo que sabe ONDE os quizzes ficam (hoje: localStorage).
-// As funções são async de propósito: com backend, buscar dados leva tempo,
-// e assim as páginas já estão prontas para esperar (await).
+// ===== CAMADA DE DADOS (agora com Supabase) =====
+// Depende do conexao.js (que cria o "bd" e o "usuarioAtual").
+// As outras páginas continuam chamando as mesmas funções de antes.
 
-const CHAVE_QUIZZES = "quizzes";
-
-// minúsculas + sem acento, para a busca ignorar "Poção" vs "pocao"
 function normalizarTexto(texto) {
   return texto
     .toLowerCase()
@@ -13,102 +9,77 @@ function normalizarTexto(texto) {
     .replace(/\p{Diacritic}/gu, "");
 }
 
-// ---- uso interno deste arquivo ----
-function lerQuizzes() {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE_QUIZZES) || "[]");
-  } catch {
-    return []; // se o texto salvo estiver corrompido, não quebra o site
-  }
+// converte uma linha do banco para o formato que as páginas já usam
+function paraQuiz(linha) {
+  return {
+    id: linha.id,
+    titulo: linha.titulo,
+    perguntas: linha.perguntas,
+    criadoEm: new Date(linha.criado_em).getTime(),
+  };
 }
 
-function gravarQuizzes(quizzes) {
-  localStorage.setItem(CHAVE_QUIZZES, JSON.stringify(quizzes));
+// quizzes de quem está logado; devolve null se ninguém estiver logado
+async function listarMeusQuizzes() {
+  const usuario = await usuarioAtual();
+  if (!usuario) return null;
+
+  const { data, error } = await bd
+    .from("quizzes")
+    .select("*")
+    .eq("dono_id", usuario.id)
+    .order("criado_em", { ascending: false });
+
+  if (error) throw error;
+  return data.map(paraQuiz);
 }
 
-// ---- o que as páginas usam ----
-async function listarQuizzes() {
-  return lerQuizzes().sort((a, b) => b.criadoEm - a.criadoEm);
-}
-
+// qualquer pessoa pode abrir um quiz pelo id (é o que faz o link funcionar)
 async function buscarQuiz(id) {
-  return lerQuizzes().find((quiz) => quiz.id === id) || null;
+  const { data, error } = await bd
+    .from("quizzes")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) return null; // id inválido também cai aqui
+  return data ? paraQuiz(data) : null;
 }
 
+// pesquisa entre os quizzes de todo mundo (ignora acento e maiúscula)
+// por enquanto olha os 500 mais recentes; com muitos quizzes, a busca passa para o banco
 async function pesquisarQuizzes(termo) {
+  const { data, error } = await bd
+    .from("quizzes")
+    .select("*")
+    .order("criado_em", { ascending: false })
+    .limit(500);
+
+  if (error) throw error;
+
   const alvo = normalizarTexto(termo);
-  const todos = await listarQuizzes();
-  return todos.filter((quiz) => normalizarTexto(quiz.titulo).includes(alvo));
+  return data.map(paraQuiz).filter((quiz) => normalizarTexto(quiz.titulo).includes(alvo));
 }
 
+// o dono (dono_id) é preenchido pelo próprio banco com o usuário logado
 async function salvarQuiz(quiz) {
-  const quizzes = lerQuizzes();
-  quizzes.push(quiz);
-  gravarQuizzes(quizzes);
+  const usuario = await usuarioAtual();
+  if (!usuario) throw new Error("Você precisa entrar na sua conta para salvar um quiz.");
+
+  const { error } = await bd
+    .from("quizzes")
+    .insert({ titulo: quiz.titulo, perguntas: quiz.perguntas });
+
+  if (error) throw error;
 }
 
+// as regras (RLS) garantem que só o dono consegue apagar
 async function apagarQuiz(id) {
-  gravarQuizzes(lerQuizzes().filter((quiz) => quiz.id !== id));
+  const { error } = await bd.from("quizzes").delete().eq("id", id);
+  if (error) throw error;
 }
 
-// ===== COMPARTILHAMENTO POR LINK =====
-// O quiz vira texto (JSON), depois bytes UTF-8 e depois base64 "seguro para URL".
-// Esse texto vai depois do # do endereço, então nem chega a ser enviado a um servidor.
-
-function codificarQuiz(quiz) {
-  const dados = { titulo: quiz.titulo, perguntas: quiz.perguntas };
-  const bytes = new TextEncoder().encode(JSON.stringify(dados));
-
-  let binario = "";
-  bytes.forEach((b) => (binario += String.fromCharCode(b)));
-
-  return btoa(binario)
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
-}
-
-function decodificarQuiz(codigo) {
-  const base64 = codigo.replace(/-/g, "+").replace(/_/g, "/");
-  const binario = atob(base64);
-  const bytes = Uint8Array.from(binario, (c) => c.charCodeAt(0));
-  return JSON.parse(new TextDecoder().decode(bytes));
-}
-
-// Qualquer pessoa pode editar um link na mão, então NUNCA confie no que vem dele:
-// confira se tem o formato esperado antes de usar.
-function quizValido(q) {
-  return Boolean(
-    q &&
-    typeof q.titulo === "string" &&
-    Array.isArray(q.perguntas) &&
-    q.perguntas.length > 0 &&
-    q.perguntas.length <= 50 &&
-    q.perguntas.every((p) =>
-      p &&
-      typeof p.texto === "string" &&
-      Array.isArray(p.opcoes) &&
-      p.opcoes.length === 4 &&
-      p.opcoes.every((o) => typeof o === "string") &&
-      Number.isInteger(p.correta) &&
-      p.correta >= 0 &&
-      p.correta < 4
-    )
-  );
-}
-
-// link completo para jogar (a página que chama precisa estar na mesma pasta do jogar.html)
+// link curto: só o id; o quiz em si vem do banco
 function gerarLinkQuiz(quiz) {
-  return new URL(`jogar.html#q=${codificarQuiz(quiz)}`, location.href).href;
-}
-
-// devolve o quiz que veio no link, ou null se o link estiver quebrado ou inválido
-function quizDoLink(codigo) {
-  try {
-    const dados = decodificarQuiz(codigo);
-    if (!quizValido(dados)) return null;
-    return { id: "link", titulo: dados.titulo, perguntas: dados.perguntas };
-  } catch {
-    return null;
-  }
+  return new URL(`jogar.html?id=${encodeURIComponent(quiz.id)}`, location.href).href;
 }

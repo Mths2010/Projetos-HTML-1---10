@@ -55,14 +55,24 @@ form.addEventListener("submit", async (e) => {
     criadoEm: Date.now(),
   };
 
-  await salvarQuiz(quiz);
- 
-  // limpa tudo e volta ao estado inicial
-  form.reset();
-  lista.innerHTML = "";
-  contador = 0;
-  adicionarPergunta();
-  mensagem.textContent = `O Quiz "${quiz.titulo}" salvo com ${perguntas.length} pergunta(s)!`;
+  try {
+    await salvarQuiz(quiz);
+  } catch (erro) {
+    mensagem.textContent = "Não foi possível salvar: " + erro.message;
+    return; // para aqui e não limpa o formulário
+  }
 });
 
 adicionarPergunta(); // começa com uma pergunta na tela
+
+async function avisarSeNaoLogado() {
+  if (await usuarioAtual()) return;
+
+  mensagem.textContent = "Você precisa estar logado para salvar quizzes. ";
+  const link = document.createElement("a");
+  link.href = "login.html";
+  link.textContent = "Entrar ou criar conta";
+  mensagem.appendChild(link);
+}
+
+avisarSeNaoLogado();

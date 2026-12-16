@@ -89,12 +89,8 @@ function mostrarResultado() {
 btnReiniciar.addEventListener("click", iniciar);
 
 async function carregar() {
-  if (location.hash.startsWith("#q=")) {
-    quiz = quizDoLink(location.hash.slice(3));      // veio de um link compartilhado
-  } else {
-    const id = new URLSearchParams(location.search).get("id");
-    quiz = await buscarQuiz(id);                    // veio do "Meus quizzes"
-  }
+  const id = new URLSearchParams(location.search).get("id");
+  quiz = await buscarQuiz(id);
 
   if (!quiz) {
     erro.textContent = "Quiz não encontrado ou link inválido.";

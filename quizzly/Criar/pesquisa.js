@@ -49,8 +49,13 @@ async function pesquisar() {
 
   titulo.textContent = `Resultados para “${termo}”`;
 
-  const achados = await pesquisarQuizzes(termo);
-  resumo.textContent = plural(achados.length, "quiz encontrado", "quizzes encontrados");
+  let achados;
+  try {
+    achados = await pesquisarQuizzes(termo);
+  } catch (erro) {
+    mensagem("Não foi possível pesquisar: " + erro.message);
+    return;
+  }
 
   if (achados.length === 0) {
     mensagem("Nenhum quiz encontrado. Tente outro nome.");
