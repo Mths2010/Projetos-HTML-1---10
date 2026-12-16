@@ -74,7 +74,8 @@ figure {
 }
 
 .exemplo {
-  max-width: 420px;
+  max-width: 428px;
+  width: 100%;
   height: auto;
   border-radius: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
@@ -124,13 +125,6 @@ figcaption {
   font-weight: bold;
 }
 
-/* ===== CELULAR ===== */
-@media (max-width: 700px) {
-  .apresentacao,
-  .passos {
-    flex-direction: column;
-  }
-}
 
 /* ==== BARRA DE PESQUISA ==== */
 .topo form {
@@ -141,4 +135,118 @@ figcaption {
   padding: 6px 14px;
   border: none;
   border-radius: 50px;
+}
+/* ===== CELULAR ===== */
+@media (max-width: 700px) {
+  body {
+    padding: 0 16px 32px;
+  }
+
+  /* Barra do topo em duas linhas: logo + pesquisa, depois o menu */
+  .topo {
+    position: sticky;
+    margin: 0 -16px 24px;
+    width: auto;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 12px 16px 10px;
+  }
+
+  .topo form {
+    flex: 1;
+    max-width: 220px;
+  }
+
+  .topo input[type="search"] {
+    width: 100%;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .menu a {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    text-align: center;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Boas-vindas centralizada */
+  .apresentacao,
+  .passos {
+    flex-direction: column;
+  }
+
+  .apresentacao {
+    gap: 32px;
+    padding-top: 8px;
+    text-align: center;
+  }
+
+  .apresentacao h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+
+  .apresentacao p {
+    line-height: 1.5;
+  }
+
+  .botao-destaque {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 20px auto 0;
+    padding: 14px 28px;
+  }
+
+  figure {
+    width: 100%;
+    padding: 0 8px;
+  }
+
+  .exemplo {
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Como funciona */
+  .como-funciona {
+    margin-top: 44px;
+  }
+
+  .passos {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .passo {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 16px;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .passo h3 {
+    margin: 0;
+  }
+
+  .passo p {
+    grid-column: 1 / -1;
+    margin: 14px 0 0;
+    line-height: 1.5;
+  }
 }
