@@ -55,7 +55,7 @@ form.addEventListener("submit", async (e) => {
     criadoEm: Date.now(),
   };
 
-  await SalvarQuiz(quiz);
+  await salvarQuiz(quiz);
  
   // limpa tudo e volta ao estado inicial
   form.reset();
