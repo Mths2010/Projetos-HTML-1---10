@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Quizzes - Quizzly</title>
+    <link rel="stylesheet" href="../quiz.css">
+    <link rel="stylesheet" href="criar.css">
+    <link rel="stylesheet" href="meus.css">
+</head>
+
+<body>
+    <header class="topo">
+        <a href="../indexquiz.html" class="logo">Quizzly</a>
+        <nav class="menu">
+            <a href="../indexquiz.html">Início</a>
+            <a href="paginacriar.html">Criar Quiz</a>
+            <a href="meus.html">Meus Quizzes</a>
+        </nav>
+        <form action="Criar/pesquisa.html" method="get" role="search">
+            <input type="search" id="busca" name="q" placeholder="Pesquisar Quiz..." aria-label="Pesquisar quiz">
+        </form>
+    </header>
+
+    <main>
+        <h1>Meus quizzes</h1>
+        <ul id="lista-quizzes"></ul>
+    </main>
+
+    <script src="dados.js"></script>
+    <script src="meus.js"></script>
+    <script src="criar.js"></script> <!-- ou meus.js, pesquisa.js, jogar.js -->
+</body>
+
+</html>

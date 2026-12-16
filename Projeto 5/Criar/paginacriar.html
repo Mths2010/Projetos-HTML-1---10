@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Quiz - Quizzly</title>
+  <link rel="stylesheet" href="../quiz.css">
+  <link rel="stylesheet" href="criar.css">
+</head>
+
+<body>
+  <header class="topo">
+    <a href="../indexquiz.html" class="logo">Quizzly</a>
+    <nav class="menu">
+      <a href="../indexquiz.html">Início</a>
+      <a href="paginacriar.html">Criar Quiz</a>
+      <a href="meus.html">Meus quizzes</a>
+    </nav>
+    <form action="pesquisa.html" method="get" role="search">
+      <input type="search" id="busca" name="q" placeholder="Pesquisar Quiz..." aria-label="Pesquisar quiz">
+    </form>
+  </header>
+
+  <main>
+    <h1>Crie seu quiz</h1>
+
+    <form id="form-quiz">
+      <label for="titulo">Título do quiz</label>
+      <input type="text" id="titulo" placeholder="Exemplo: Quão bem você me conhece?" required>
+
+      <div id="lista-perguntas"></div>
+
+      <button type="button" id="btn-nova">+ Nova pergunta</button>
+      <button type="submit">Salvar quiz</button>
+    </form>
+
+    <p id="mensagem" role="status"></p>
+  </main>
+
+  <!-- Molde de uma pergunta: não aparece na tela, o JS copia -->
+  <template id="modelo-pergunta">
+    <fieldset class="pergunta">
+      <legend class="pergunta-titulo"></legend>
+      <input type="text" class="pergunta-texto" placeholder="Digite a pergunta" required>
+
+      <div class="opcao">
+        <input type="radio" class="opcao-correta" required>
+        <input type="text" class="opcao-texto" placeholder="Opção A" required>
+      </div>
+      <div class="opcao">
+        <input type="radio" class="opcao-correta" required>
+        <input type="text" class="opcao-texto" placeholder="Opção B" required>
+      </div>
+      <div class="opcao">
+        <input type="radio" class="opcao-correta" required>
+        <input type="text" class="opcao-texto" placeholder="Opção C" required>
+      </div>
+      <div class="opcao">
+        <input type="radio" class="opcao-correta" required>
+        <input type="text" class="opcao-texto" placeholder="Opção D" required>
+      </div>
+
+      <button type="button" class="btn-remover">Remover pergunta</button>
+    </fieldset>
+  </template>
+
+  <script src="dados.js"></script>
+  <script src="criar.js"></script>
+</body>
+
+</html>

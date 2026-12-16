@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzly</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+    <header class="topo">
+        <a href="indexquiz.html" class="logo">Quizzly</a>
+
+        <nav class="menu">
+            <a href="indexquiz.html">Início</a>
+            <a href="Criar/paginacriar.html">Criar Quiz</a>
+            <a href="Criar/meus.html">Meus quizzes</a>
+        </nav>
+
+        <form action="Criar/pesquisa.html" method="get" role="search">
+            <input type="search" id="busca" name="q" placeholder="Pesquisar Quiz..." aria-label="Pesquisar quiz">
+        </form>
+    </header>
+
+    <main>
+        <!-- ===== BOAS-VINDAS ===== -->
+        <div class="apresentacao">
+            <div class="texto">
+                <h1>Bem-vindo ao site Quizzly</h1>
+                <p>Crie Quiz no Quizzly e desafie seus amigos!</p>
+                <p>Quer criar um quiz sobre sua série favorita? Ou filme favorito? Você pode fazer muitas variedades de
+                    Quiz aqui!</p>
+                <a href="Criar/paginacriar.html" class="botao-destaque">Criar meu quiz</a>
+            </div>
+
+            <figure>
+                <img src="imagens/exemplo.png"
+                    alt="Prévia da tela de criar quiz do Quizzly, com campos de pergunta e quatro opções de resposta"
+                    class="exemplo">
+                <figcaption>Prévia: assim você monta seu quiz</figcaption>
+            </figure>
+        </div>
+
+        <!-- ===== COMO FUNCIONA ===== -->
+        <section class="como-funciona">
+            <h2>Como funciona</h2>
+
+            <div class="passos">
+                <article class="passo">
+                    <span class="numero">1</span>
+                    <h3>Crie seu quiz</h3>
+                    <p>Dê um título, escreva suas perguntas, preencha as quatro opções e marque qual é a certa.</p>
+                </article>
+
+                <article class="passo">
+                    <span class="numero">2</span>
+                    <h3>Salve e confira</h3>
+                    <p>Seus quizzes ficam guardados em "Meus quizzes", onde você pode revisar e pesquisar todos.</p>
+                </article>
+
+                <article class="passo">
+                    <span class="numero">3</span>
+                    <h3>Desafie seus amigos <small>(em breve)</small></h3>
+                    <p>Compartilhe o link e descubra quem te conhece melhor.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

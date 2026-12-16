@@ -1,0 +1,57 @@
+#lista-quizzes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.cartao {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cartao h3 {
+  margin: 0;
+}
+
+.cartao p {
+  margin: 0;
+  color: gray;
+  font-size: 14px;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn-jogar {
+  background: rgb(77, 20, 77);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  padding: 7px 20px;
+}
+
+.btn-apagar {
+  cursor: pointer;
+  background: transparent;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font: inherit;
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  color: gray;
+}

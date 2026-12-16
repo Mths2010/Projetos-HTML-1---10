@@ -1,0 +1,144 @@
+/* ===== GERAL ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: rgb(245, 241, 245);
+  color: black;
+  margin: 0;
+  padding: 90px 40px 40px; /* espaço em cima para a barra fixa */
+  text-align: left;
+}
+
+/* ===== BARRA DO TOPO ===== */
+.topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: rgb(0, 0, 0);
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+
+/* ===== BOTÕES ===== */
+#bcomecar {
+  border-radius: 50px;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+.botao-destaque {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  background: rgb(77, 20, 77);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===== BOAS-VINDAS ===== */
+.apresentacao {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.texto {
+  flex: 1;
+}
+
+figure {
+  margin: 0;
+  text-align: center;
+}
+
+.exemplo {
+  max-width: 420px;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transform: rotate(2deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+figcaption {
+  margin-top: 14px;
+  font-size: 14px;
+  color: gray;
+}
+
+/* ===== COMO FUNCIONA ===== */
+.como-funciona {
+  margin-top: 60px;
+}
+
+.como-funciona h2 {
+  text-align: center;
+}
+
+.passos {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.passo {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgb(77, 20, 77);
+  color: white;
+  font-weight: bold;
+}
+
+/* ===== CELULAR ===== */
+@media (max-width: 700px) {
+  .apresentacao,
+  .passos {
+    flex-direction: column;
+  }
+}
+
+/* ==== BARRA DE PESQUISA ==== */
+.topo form {
+  margin: 0;
+}
+
+.topo input[type="search"] {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 50px;
+}
