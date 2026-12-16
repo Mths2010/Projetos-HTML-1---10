@@ -23,6 +23,17 @@
   </header>
 
   <main>
+    <!-- Tela do apelido -->
+    <section id="tela-apelido" hidden>
+      <h1 id="titulo-apelido"></h1>
+      <p>Como você quer aparecer no ranking?</p>
+      <form id="form-apelido">
+        <label for="apelido">Seu apelido</label>
+        <input type="text" id="apelido" maxlength="30" autocomplete="nickname" required>
+        <button type="submit">Começar</button>
+      </form>
+    </section>
+
     <!-- Tela das perguntas -->
     <section id="tela-quiz" hidden>
       <p id="progresso"></p>
@@ -37,8 +48,12 @@
       <h1>Resultado</h1>
       <p id="placar"></p>
       <p id="mensagem-final"></p>
-      <button type="button" id="btn-reiniciar">Jogar de novo</button>
 
+      <h2>Ranking</h2>
+      <p id="posicao"></p>
+      <ol id="ranking"></ol>
+
+      <button type="button" id="btn-reiniciar">Jogar de novo</button>
       <a href="paginacriar.html" class="link-voltar">Criar meu próprio quiz</a>
       <a href="../index.html" class="link-voltar">Voltar ao início</a>
     </section>

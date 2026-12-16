@@ -83,3 +83,33 @@ async function apagarQuiz(id) {
 function gerarLinkQuiz(quiz) {
   return new URL(`jogar.html?id=${encodeURIComponent(quiz.id)}`, location.href).href;
 }
+
+// ===== RANKING =====
+async function salvarResultado(quizId, apelido, acertos, total) {
+  const { error } = await bd
+    .from("resultados")
+    .insert({ quiz_id: quizId, apelido, acertos, total });
+
+  if (error) throw error;
+}
+
+// melhor nota de cada apelido, do primeiro ao último colocado
+async function listarRanking(quizId) {
+  const { data, error } = await bd
+    .from("resultados")
+    .select("apelido, acertos, total, criado_em")
+    .eq("quiz_id", quizId)
+    .order("acertos", { ascending: false })   // maior nota primeiro
+    .order("criado_em", { ascending: true })  // empate: quem fez antes
+    .limit(500);
+
+  if (error) throw error;
+
+  // como já está ordenado, a primeira vez que um apelido aparece é a melhor nota dele
+  const melhores = new Map();
+  for (const resultado of data) {
+    const chave = normalizarTexto(resultado.apelido.trim());
+    if (!melhores.has(chave)) melhores.set(chave, resultado);
+  }
+  return [...melhores.values()];
+}
